@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+
+{% block title %}Модерация отзывов — Фишка{% endblock %}
+
+{% block content %}
+<section class="py-8 bg-primary-dark min-h-screen">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12">
+        <h1 class="font-instrument text-4xl text-white mb-8">Отзывы</h1>
+
+        {% if pagination.items %}
+        <div class="space-y-4">
+            {% for review in pagination.items %}
+            <div class="bg-white/5 rounded-xl p-5 border border-white/10 {% if review.is_deleted %}opacity-50{% endif %}">
+                <div class="flex items-start justify-between mb-3">
+                    <div>
+                        <h3 class="font-manrope font-semibold text-white">
+                            {{ review.event.title if review.event else 'Удалённое мероприятие' }}
+                        </h3>
+                        <p class="font-inter text-white/50 text-sm mt-1">
+                            {{ review.user.username if review.user else 'Unknown' }} · {{ review.created_at.strftime('%d.%m.%Y %H:%M') }}
+                        </p>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <div class="flex gap-0.5">
+                            {% for i in range(1, 6) %}
+                            <svg class="w-4 h-4 {% if i <= review.rating %}text-yellow-400{% else %}text-white/20{% endif %}" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
+                            </svg>
+                            {% endfor %}
+                        </div>
+                        {% if review.is_deleted %}
+                        <span class="font-cabin text-xs bg-red-500/20 text-red-400 px-2 py-1 rounded">Удалён</span>
+                        {% else %}
+                        <form action="{{ url_for('admin.delete_review', review_id=review.id) }}" method="post" class="inline">
+                            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                            <button type="submit" class="font-cabin text-xs bg-red-500/20 text-red-400 px-2 py-1 rounded hover:bg-red-500/30 transition-colors" onclick="return confirm('Удалить отзыв?')">Удалить</button>
+                        </form>
+                        {% endif %}
+                    </div>
+                </div>
+                {% if review.is_deleted %}
+                <p class="font-inter text-red-400/60 text-sm italic">Отзыв удалён</p>
+                {% else %}
+                <p class="font-inter text-white/70">{{ review.comment }}</p>
+                {% endif %}
+            </div>
+            {% endfor %}
+        </div>
+
+        {% if pagination.pages > 1 %}
+        <nav class="mt-6 flex justify-center gap-2">
+            {% if pagination.has_prev %}
+            <a href="{{ url_for('admin.reviews', page=pagination.prev_page) }}" class="px-4 py-2 bg-white/10 rounded-lg text-white font-manrope text-sm hover:bg-white/20 transition-colors">← Назад</a>
+            {% endif %}
+            {% for p in range(1, pagination.pages + 1) %}
+                {% if p == pagination.page %}
+                <span class="px-4 py-2 bg-primary rounded-lg text-white font-manrope text-sm">{{ p }}</span>
+                {% else %}
+                <a href="{{ url_for('admin.reviews', page=p) }}" class="px-4 py-2 bg-white/10 rounded-lg text-white font-manrope text-sm hover:bg-white/20 transition-colors">{{ p }}</a>
+                {% endif %}
+            {% endfor %}
+            {% if pagination.has_next %}
+            <a href="{{ url_for('admin.reviews', page=pagination.next_page) }}" class="px-4 py-2 bg-white/10 rounded-lg text-white font-manrope text-sm hover:bg-white/20 transition-colors">Вперёд →</a>
+            {% endif %}
+        </nav>
+        {% endif %}
+
+        {% else %}
+        <p class="font-inter text-white/40 text-center py-20">Отзывов нет</p>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

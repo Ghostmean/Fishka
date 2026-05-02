@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+
+{% block title %}Ошибка 404 — Фишка{% endblock %}
+
+{% block content %}
+<section class="min-h-screen flex items-center justify-center bg-primary-dark">
+    <div class="text-center">
+        <h1 class="font-instrument text-8xl text-primary mb-4">404</h1>
+        <p class="font-manrope text-xl text-white/60 mb-8">Страница не найдена</p>
+        <a href="{{ url_for('main.index') }}" class="font-cabin bg-primary rounded-lg px-8 py-3 text-white hover:bg-primary-light transition-colors inline-block">На главную</a>
+    </div>
+</section>
+{% endblock %}

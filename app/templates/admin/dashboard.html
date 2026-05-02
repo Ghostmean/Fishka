@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+
+{% block title %}Админ-панель — Фишка{% endblock %}
+
+{% block content %}
+<section class="py-8 bg-primary-dark min-h-screen">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12">
+        <h1 class="font-instrument text-4xl text-white mb-8">Админ-панель</h1>
+
+        <!-- Stats -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-6 mb-10">
+            <div class="bg-white/5 rounded-2xl p-6 border border-white/10">
+                <p class="font-inter text-white/50 text-sm mb-1">Мероприятия</p>
+                <p class="font-manrope font-bold text-primary text-4xl">{{ total_events }}</p>
+            </div>
+            <div class="bg-white/5 rounded-2xl p-6 border border-white/10">
+                <p class="font-inter text-white/50 text-sm mb-1">Пользователи</p>
+                <p class="font-manrope font-bold text-primary text-4xl">{{ total_users }}</p>
+            </div>
+            <div class="bg-white/5 rounded-2xl p-6 border border-white/10">
+                <p class="font-inter text-white/50 text-sm mb-1">Заказы</p>
+                <p class="font-manrope font-bold text-primary text-4xl">{{ total_orders }}</p>
+            </div>
+            <div class="bg-white/5 rounded-2xl p-6 border border-white/10">
+                <p class="font-inter text-white/50 text-sm mb-1">Выручка</p>
+                <p class="font-manrope font-bold text-primary text-4xl">{{ "%.0f"|format(total_revenue) }} ₽</p>
+            </div>
+        </div>
+
+        <!-- Quick Links -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-10">
+            <a href="{{ url_for('admin.events') }}" class="bg-white/5 rounded-xl p-5 border border-white/10 hover:border-primary/50 transition-colors text-center group">
+                <h3 class="font-manrope font-semibold text-white group-hover:text-primary-light transition-colors">Управление мероприятиями</h3>
+            </a>
+            <a href="{{ url_for('admin.users') }}" class="bg-white/5 rounded-xl p-5 border border-white/10 hover:border-primary/50 transition-colors text-center group">
+                <h3 class="font-manrope font-semibold text-white group-hover:text-primary-light transition-colors">Управление пользователями</h3>
+            </a>
+            <a href="{{ url_for('admin.reviews') }}" class="bg-white/5 rounded-xl p-5 border border-white/10 hover:border-primary/50 transition-colors text-center group">
+                <h3 class="font-manrope font-semibold text-white group-hover:text-primary-light transition-colors">Модерация отзывов</h3>
+            </a>
+        </div>
+
+        <!-- Recent Orders -->
+        <div>
+            <h2 class="font-manrope font-semibold text-xl text-white mb-4">Последние заказы</h2>
+            {% if recent_orders %}
+            <div class="bg-white/5 rounded-2xl border border-white/10 overflow-hidden">
+                <table class="w-full">
+                    <thead>
+                        <tr class="border-b border-white/10">
+                            <th class="text-left px-6 py-3 font-manrope font-medium text-white/50 text-sm">ID</th>
+                            <th class="text-left px-6 py-3 font-manrope font-medium text-white/50 text-sm">Пользователь</th>
+                            <th class="text-left px-6 py-3 font-manrope font-medium text-white/50 text-sm">Сумма</th>
+                            <th class="text-left px-6 py-3 font-manrope font-medium text-white/50 text-sm">Статус</th>
+                            <th class="text-left px-6 py-3 font-manrope font-medium text-white/50 text-sm">Дата</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for order in recent_orders %}
+                        <tr class="border-b border-white/5">
+                            <td class="px-6 py-4 font-inter text-white text-sm">#{{ order.id }}</td>
+                            <td class="px-6 py-4 font-inter text-white/70 text-sm">{{ order.user.username if order.user else '—' }}</td>
+                            <td class="px-6 py-4 font-manrope font-semibold text-primary text-sm">{{ "%.0f"|format(order.total_amount) }} ₽</td>
+                            <td class="px-6 py-4">
+                                <span class="font-cabin text-xs px-2 py-1 rounded-full
+                                    {% if order.status == 'completed' %}bg-green-500/20 text-green-400
+                                    {% elif order.status == 'pending' %}bg-yellow-500/20 text-yellow-400
+                                    {% else %}bg-red-500/20 text-red-400{% endif %}">
+                                    {{ order.status|capitalize }}
+                                </span>
+                            </td>
+                            <td class="px-6 py-4 font-inter text-white/50 text-sm">{{ order.created_at.strftime('%d.%m.%Y %H:%M') }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            {% else %}
+            <p class="font-inter text-white/40 text-center py-8">Заказов пока нет</p>
+            {% endif %}
+        </div>
+    </div>
+</section>
+{% endblock %}

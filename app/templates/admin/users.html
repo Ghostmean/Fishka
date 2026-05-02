@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+
+{% block title %}Пользователи — Фишка{% endblock %}
+
+{% block content %}
+<section class="py-8 bg-primary-dark min-h-screen">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12">
+        <h1 class="font-instrument text-4xl text-white mb-8">Пользователи</h1>
+
+        {% if pagination.items %}
+        <div class="bg-white/5 rounded-2xl border border-white/10 overflow-hidden">
+            <table class="w-full">
+                <thead>
+                    <tr class="border-b border-white/10">
+                        <th class="text-left px-6 py-3 font-manrope font-medium text-white/50 text-sm">Пользователь</th>
+                        <th class="text-left px-6 py-3 font-manrope font-medium text-white/50 text-sm">Email</th>
+                        <th class="text-left px-6 py-3 font-manrope font-medium text-white/50 text-sm">Роль</th>
+                        <th class="text-left px-6 py-3 font-manrope font-medium text-white/50 text-sm">Дата регистрации</th>
+                        <th class="text-left px-6 py-3 font-manrope font-medium text-white/50 text-sm">Статус</th>
+                        <th class="text-right px-6 py-3 font-manrope font-medium text-white/50 text-sm">Действия</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for user in pagination.items %}
+                    <tr class="border-b border-white/5">
+                        <td class="px-6 py-4 font-manrope font-medium text-white text-sm">{{ user.username }}</td>
+                        <td class="px-6 py-4 font-inter text-white/60 text-sm">{{ user.email }}</td>
+                        <td class="px-6 py-4">
+                            {% if user.is_admin() %}
+                            <span class="font-cabin text-xs bg-primary/20 text-primary px-2 py-1 rounded">Админ</span>
+                            {% else %}
+                            <span class="font-cabin text-xs bg-white/10 text-white/60 px-2 py-1 rounded">Пользователь</span>
+                            {% endif %}
+                        </td>
+                        <td class="px-6 py-4 font-inter text-white/50 text-sm">{{ user.created_at.strftime('%d.%m.%Y') }}</td>
+                        <td class="px-6 py-4">
+                            {% if user.is_blocked %}
+                            <span class="font-cabin text-xs bg-red-500/20 text-red-400 px-2 py-1 rounded">Заблокирован</span>
+                            {% else %}
+                            <span class="font-cabin text-xs bg-green-500/20 text-green-400 px-2 py-1 rounded">Активен</span>
+                            {% endif %}
+                        </td>
+                        <td class="px-6 py-4 text-right">
+                            {% if not user.is_admin() and user.id != current_user.id %}
+                                {% if user.is_blocked %}
+                                <form action="{{ url_for('admin.unblock_user', user_id=user.id) }}" method="post" class="inline">
+                                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                                    <button type="submit" class="text-green-400 hover:text-green-300 transition-colors text-sm">Разблокировать</button>
+                                </form>
+                                {% else %}
+                                <form action="{{ url_for('admin.block_user', user_id=user.id) }}" method="post" class="inline">
+                                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                                    <button type="submit" class="text-red-400 hover:text-red-300 transition-colors text-sm" onclick="return confirm('Заблокировать пользователя?')">Заблокировать</button>
+                                </form>
+                                {% endif %}
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        {% if pagination.pages > 1 %}
+        <nav class="mt-6 flex justify-center gap-2">
+            {% if pagination.has_prev %}
+            <a href="{{ url_for('admin.users', page=pagination.prev_page) }}" class="px-4 py-2 bg-white/10 rounded-lg text-white font-manrope text-sm hover:bg-white/20 transition-colors">← Назад</a>
+            {% endif %}
+            {% for p in range(1, pagination.pages + 1) %}
+                {% if p == pagination.page %}
+                <span class="px-4 py-2 bg-primary rounded-lg text-white font-manrope text-sm">{{ p }}</span>
+                {% else %}
+                <a href="{{ url_for('admin.users', page=p) }}" class="px-4 py-2 bg-white/10 rounded-lg text-white font-manrope text-sm hover:bg-white/20 transition-colors">{{ p }}</a>
+                {% endif %}
+            {% endfor %}
+            {% if pagination.has_next %}
+            <a href="{{ url_for('admin.users', page=pagination.next_page) }}" class="px-4 py-2 bg-white/10 rounded-lg text-white font-manrope text-sm hover:bg-white/20 transition-colors">Вперёд →</a>
+            {% endif %}
+        </nav>
+        {% endif %}
+
+        {% else %}
+        <p class="font-inter text-white/40 text-center py-20">Пользователей нет</p>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

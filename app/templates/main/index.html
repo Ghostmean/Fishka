@@ -1,0 +1,127 @@
+{% extends "base.html" %}
+
+{% block title %}Фишка — Билеты на лучшие мероприятия{% endblock %}
+
+{% block content %}
+<!-- Hero Section with Video Background -->
+<section class="relative min-h-screen flex items-center justify-center overflow-hidden">
+    <!-- Video Background -->
+    <video autoplay muted loop playsinline class="absolute inset-0 w-full h-full object-cover">
+        <source src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260210_031346_d87182fb-b0af-4273-84d1-c6fd17d6bf0f.mp4" type="video/mp4">
+    </video>
+
+    <!-- Overlay -->
+    <div class="absolute inset-0 bg-primary-dark/40"></div>
+
+    <!-- Hero Content -->
+    <div class="relative z-10 max-w-4xl mx-auto px-4 text-center mt-16">
+        <!-- Tagline Pill -->
+        <div class="inline-flex items-center gap-2 bg-[rgba(85,80,110,0.4)] backdrop-blur-sm border border-[rgba(164,132,215,0.5)] rounded-[10px] h-[38px] px-4 mb-8">
+            <span class="bg-primary rounded-[6px] px-2 py-0.5 text-xs font-cabin font-medium text-white">New</span>
+            <span class="font-cabin font-medium text-sm text-white">Фишка — твой билет на событие</span>
+        </div>
+
+        <!-- Headline -->
+        <h1 class="font-instrument text-white text-5xl md:text-[96px] leading-[1.1] mb-6">
+            Book your perfect<br><em>event</em> instantly
+        </h1>
+
+        <!-- Subtext -->
+        <p class="font-inter text-white/70 text-lg max-w-[662px] mx-auto mb-8">
+            Discover concerts, theaters, sports events, exhibitions and more. Enjoy exclusive deals, fast booking, and 24/7 support.
+        </p>
+
+        <!-- CTA Buttons -->
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+            <a href="{{ url_for('main.catalog') }}" class="font-cabin font-medium text-base bg-primary rounded-[10px] px-8 py-3 text-white hover:bg-primary-light transition-colors shadow-lg shadow-primary/25">
+                Смотреть афишу
+            </a>
+            <a href="{{ url_for('main.catalog') }}" class="font-cabin font-medium text-base bg-[#2b2344] rounded-[10px] px-8 py-3 text-[#f6f7f9] hover:bg-[#3d3162] transition-colors">
+                Начать сейчас
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- Featured Events Section -->
+<section class="py-16 bg-primary-dark">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12">
+        <h2 class="font-instrument text-4xl md:text-5xl text-white mb-2 text-center">Ближайшие мероприятия</h2>
+        <p class="font-inter text-white/60 text-center mb-12">Не пропустите лучшие события этого сезона</p>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {% for event in featured_events %}
+            <div class="group bg-white/5 rounded-2xl overflow-hidden border border-white/10 hover:border-primary/50 transition-all duration-300 hover:shadow-lg hover:shadow-primary/10">
+                <!-- Event Image -->
+                <div class="relative h-48 bg-gradient-to-br from-primary/20 to-primary-dark overflow-hidden">
+                    {% if event.image_url %}
+                        <img src="{{ event.image_url }}" alt="{{ event.title }}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    {% else %}
+                        <div class="w-full h-full flex items-center justify-center">
+                            <svg class="w-16 h-16 text-primary/40" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                            </svg>
+                        </div>
+                    {% endif %}
+                    <div class="absolute top-3 left-3">
+                        <span class="bg-primary/80 backdrop-blur-sm text-white text-xs font-cabin font-medium px-3 py-1 rounded-full">
+                            {{ event.category.name }}
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Event Info -->
+                <div class="p-4">
+                    <h3 class="font-manrope font-semibold text-white text-lg mb-2 line-clamp-2 group-hover:text-primary-light transition-colors">
+                        <a href="{{ url_for('main.event_detail', event_id=event.id) }}">{{ event.title }}</a>
+                    </h3>
+                    <div class="space-y-1 mb-3">
+                        <p class="font-inter text-white/60 text-sm flex items-center gap-2">
+                            <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                            </svg>
+                            {{ event.date.strftime('%d.%m.%Y %H:%M') }}
+                        </p>
+                        {% if event.venue %}
+                        <p class="font-inter text-white/60 text-sm flex items-center gap-2">
+                            <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+                            </svg>
+                            {{ event.venue.city }}
+                        </p>
+                        {% endif %}
+                    </div>
+                    <div class="flex items-center justify-between">
+                        <span class="font-manrope font-bold text-primary text-xl">{{ "%.0f"|format(event.price) }} ₽</span>
+                        <a href="{{ url_for('main.event_detail', event_id=event.id) }}" class="font-cabin text-sm bg-primary/20 text-primary hover:bg-primary hover:text-white rounded-lg px-4 py-2 transition-colors">
+                            Подробнее
+                        </a>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+
+        <div class="text-center mt-10">
+            <a href="{{ url_for('main.catalog') }}" class="font-cabin font-medium text-base border border-white/20 rounded-[10px] px-8 py-3 text-white hover:bg-white/10 transition-colors inline-block">
+                Все мероприятия →
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- Categories Section -->
+<section class="py-16 bg-primary-dark/50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12">
+        <h2 class="font-instrument text-4xl text-white mb-10 text-center">Категории</h2>
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
+            {% for cat in categories %}
+            <a href="{{ url_for('main.catalog', category=cat.id) }}" class="group bg-white/5 border border-white/10 rounded-xl p-6 text-center hover:border-primary/50 hover:bg-primary/10 transition-all duration-300">
+                <h3 class="font-manrope font-semibold text-white group-hover:text-primary-light transition-colors">{{ cat.name }}</h3>
+            </a>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endblock %}

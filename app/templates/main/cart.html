@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+
+{% block title %}Корзина — Фишка{% endblock %}
+
+{% block content %}
+<section class="py-8 bg-primary-dark min-h-screen">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-12">
+        <h1 class="font-instrument text-4xl md:text-5xl text-white mb-8">Корзина</h1>
+
+        {% if cart_items %}
+        <div class="space-y-4 mb-8">
+            {% for item in cart_items %}
+            <div class="bg-white/5 rounded-2xl p-5 border border-white/10 flex flex-col sm:flex-row items-start sm:items-center gap-4">
+                <div class="w-16 h-16 bg-primary/20 rounded-xl flex items-center justify-center flex-shrink-0">
+                    <svg class="w-8 h-8 text-primary/60" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                    </svg>
+                </div>
+                <div class="flex-1">
+                    <h3 class="font-manrope font-semibold text-white text-lg">{{ item.event.title }}</h3>
+                    <p class="font-inter text-white/50 text-sm">{{ item.event.date.strftime('%d.%m.%Y %H:%M') }} · {{ item.event.venue.city if item.event.venue else '' }}</p>
+                    <p class="font-inter text-white/60 text-sm mt-1">{{ item.quantity }} × {{ "%.0f"|format(item.event.price) }} ₽</p>
+                </div>
+                <div class="flex items-center gap-4">
+                    <span class="font-manrope font-bold text-primary text-xl">{{ "%.0f"|format(item.total) }} ₽</span>
+                    <form action="{{ url_for('main.cart_remove') }}" method="post">
+                        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                        <input type="hidden" name="event_id" value="{{ item.event.id }}">
+                        <button type="submit" class="text-white/40 hover:text-red-400 transition-colors">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
+                            </svg>
+                        </button>
+                    </form>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+
+        <!-- Order Summary -->
+        <div class="bg-white/5 rounded-2xl p-6 border border-white/10">
+            <div class="flex items-center justify-between mb-6">
+                <span class="font-manrope font-semibold text-white text-xl">Итого</span>
+                <span class="font-manrope font-bold text-primary text-3xl">{{ "%.0f"|format(total) }} ₽</span>
+            </div>
+
+            {% if current_user.is_authenticated %}
+            <form action="{{ url_for('main.cart_checkout') }}" method="post">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <button type="submit" class="w-full font-cabin font-medium text-lg bg-primary rounded-xl px-8 py-4 text-white hover:bg-primary-light transition-colors shadow-lg shadow-primary/25">
+                    Оплатить (демо)
+                </button>
+            </form>
+            {% else %}
+            <p class="font-inter text-white/60 text-center mb-4">Войдите для оформления заказа</p>
+            <a href="{{ url_for('auth.login', next=url_for('main.cart')) }}" class="block w-full text-center font-cabin font-medium text-lg bg-primary rounded-xl px-8 py-4 text-white hover:bg-primary-light transition-colors">
+                Войти и оплатить
+            </a>
+            {% endif %}
+        </div>
+
+        {% else %}
+        <div class="text-center py-20">
+            <svg class="w-24 h-24 text-white/20 mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 100 4 2 2 0 000-4z"/>
+            </svg>
+            <h3 class="font-manrope text-xl text-white/60 mb-2">Корзина пуста</h3>
+            <p class="font-inter text-white/40 mb-6">Добавьте билеты из каталога</p>
+            <a href="{{ url_for('main.catalog') }}" class="font-cabin text-base bg-primary rounded-lg px-8 py-3 text-white hover:bg-primary-light transition-colors inline-block">
+                Перейти в каталог
+            </a>
+        </div>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

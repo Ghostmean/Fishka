@@ -1,0 +1,54 @@
+/* Custom styles for Fishka application */
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #2b2344;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #7b39fc;
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #9b65fd;
+}
+
+/* Line clamp utility */
+.line-clamp-2 {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+/* Smooth scroll */
+html {
+    scroll-behavior: smooth;
+}
+
+/* Flash message auto-dismiss animation */
+@keyframes fadeOut {
+    from { opacity: 1; transform: translateY(0); }
+    to { opacity: 0; transform: translateY(-10px); }
+}
+
+.flash-message {
+    animation: fadeOut 0.3s ease-in-out 4s forwards;
+}
+
+/* Video background fallback for mobile */
+@media (max-width: 768px) {
+    video {
+        object-position: center center;
+    }
+}
+
+/* Hover glow effect for primary buttons */
+.hover-glow:hover {
+    box-shadow: 0 0 20px rgba(123, 57, 252, 0.4);
+}

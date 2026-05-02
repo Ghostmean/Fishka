@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+
+{% block title %}Профиль — Фишка{% endblock %}
+
+{% block content %}
+<section class="py-8 bg-primary-dark min-h-screen">
+    <div class="max-w-2xl mx-auto px-4 sm:px-6 lg:px-12">
+        <h1 class="font-instrument text-4xl text-white mb-8">Настройки профиля</h1>
+
+        <!-- Profile Form -->
+        <div class="bg-white/5 rounded-2xl p-6 border border-white/10 mb-8">
+            <h2 class="font-manrope font-semibold text-xl text-white mb-6">Личные данные</h2>
+            <form method="post" action="{{ url_for('user.profile') }}">
+                {{ profile_form.hidden_tag() }}
+
+                <div class="space-y-4">
+                    <div>
+                        <label class="font-manrope font-medium text-white text-sm mb-2 block">{{ profile_form.username.label }}</label>
+                        {{ profile_form.username(class="w-full bg-white/10 border border-white/20 rounded-lg px-4 py-3 text-white font-inter text-sm focus:border-primary focus:outline-none transition-colors") }}
+                        {% for error in profile_form.username.errors %}
+                        <p class="text-red-400 text-xs mt-1 font-inter">{{ error }}</p>
+                        {% endfor %}
+                    </div>
+
+                    <div>
+                        <label class="font-manrope font-medium text-white text-sm mb-2 block">{{ profile_form.email.label }}</label>
+                        {{ profile_form.email(class="w-full bg-white/10 border border-white/20 rounded-lg px-4 py-3 text-white font-inter text-sm focus:border-primary focus:outline-none transition-colors") }}
+                        {% for error in profile_form.email.errors %}
+                        <p class="text-red-400 text-xs mt-1 font-inter">{{ error }}</p>
+                        {% endfor %}
+                    </div>
+
+                    <div>
+                        <label class="font-manrope font-medium text-white text-sm mb-2 block">{{ profile_form.avatar_url.label }}</label>
+                        {{ profile_form.avatar_url(class="w-full bg-white/10 border border-white/20 rounded-lg px-4 py-3 text-white font-inter text-sm focus:border-primary focus:outline-none transition-colors", placeholder="https://example.com/avatar.jpg") }}
+                        {% for error in profile_form.avatar_url.errors %}
+                        <p class="text-red-400 text-xs mt-1 font-inter">{{ error }}</p>
+                        {% endfor %}
+                    </div>
+                </div>
+
+                {{ profile_form.submit(class="mt-6 w-full font-cabin font-medium text-base bg-primary rounded-lg px-6 py-3 text-white hover:bg-primary-light transition-colors cursor-pointer") }}
+            </form>
+        </div>
+
+        <!-- Change Password -->
+        <div class="bg-white/5 rounded-2xl p-6 border border-white/10">
+            <h2 class="font-manrope font-semibold text-xl text-white mb-6">Сменить пароль</h2>
+            <form method="post" action="{{ url_for('user.change_password') }}">
+                {{ password_form.hidden_tag() }}
+
+                <div class="space-y-4">
+                    <div>
+                        <label class="font-manrope font-medium text-white text-sm mb-2 block">{{ password_form.old_password.label }}</label>
+                        {{ password_form.old_password(class="w-full bg-white/10 border border-white/20 rounded-lg px-4 py-3 text-white font-inter text-sm focus:border-primary focus:outline-none transition-colors") }}
+                    </div>
+
+                    <div>
+                        <label class="font-manrope font-medium text-white text-sm mb-2 block">{{ password_form.new_password.label }}</label>
+                        {{ password_form.new_password(class="w-full bg-white/10 border border-white/20 rounded-lg px-4 py-3 text-white font-inter text-sm focus:border-primary focus:outline-none transition-colors", placeholder="Минимум 6 символов") }}
+                    </div>
+
+                    <div>
+                        <label class="font-manrope font-medium text-white text-sm mb-2 block">{{ password_form.new_password2.label }}</label>
+                        {{ password_form.new_password2(class="w-full bg-white/10 border border-white/20 rounded-lg px-4 py-3 text-white font-inter text-sm focus:border-primary focus:outline-none transition-colors") }}
+                    </div>
+                </div>
+
+                {{ password_form.submit(class="mt-6 w-full font-cabin font-medium text-base bg-white/10 border border-white/20 rounded-lg px-6 py-3 text-white hover:bg-white/20 transition-colors cursor-pointer") }}
+            </form>
+        </div>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+
+{% block title %}Регистрация — Фишка{% endblock %}
+
+{% block content %}
+<section class="min-h-screen flex items-center justify-center bg-primary-dark py-12">
+    <div class="w-full max-w-md px-4">
+        <div class="bg-white/5 rounded-2xl p-8 border border-white/10">
+            <h1 class="font-instrument text-3xl text-white mb-2 text-center">Регистрация</h1>
+            <p class="font-inter text-white/50 text-center mb-8">Создайте аккаунт</p>
+
+            <form method="post" action="{{ url_for('auth.register') }}">
+                {{ form.hidden_tag() }}
+
+                <!-- Username -->
+                <div class="mb-4">
+                    <label for="username" class="font-manrope font-medium text-white text-sm mb-2 block">{{ form.username.label }}</label>
+                    {{ form.username(class="w-full bg-white/10 border border-white/20 rounded-lg px-4 py-3 text-white font-inter text-sm focus:border-primary focus:outline-none transition-colors", placeholder="Имя пользователя") }}
+                    {% for error in form.username.errors %}
+                    <p class="text-red-400 text-xs mt-1 font-inter">{{ error }}</p>
+                    {% endfor %}
+                </div>
+
+                <!-- Email -->
+                <div class="mb-4">
+                    <label for="email" class="font-manrope font-medium text-white text-sm mb-2 block">{{ form.email.label }}</label>
+                    {{ form.email(class="w-full bg-white/10 border border-white/20 rounded-lg px-4 py-3 text-white font-inter text-sm focus:border-primary focus:outline-none transition-colors", placeholder="your@email.com") }}
+                    {% for error in form.email.errors %}
+                    <p class="text-red-400 text-xs mt-1 font-inter">{{ error }}</p>
+                    {% endfor %}
+                </div>
+
+                <!-- Password -->
+                <div class="mb-4">
+                    <label for="password" class="font-manrope font-medium text-white text-sm mb-2 block">{{ form.password.label }}</label>
+                    {{ form.password(class="w-full bg-white/10 border border-white/20 rounded-lg px-4 py-3 text-white font-inter text-sm focus:border-primary focus:outline-none transition-colors", placeholder="Минимум 6 символов") }}
+                    {% for error in form.password.errors %}
+                    <p class="text-red-400 text-xs mt-1 font-inter">{{ error }}</p>
+                    {% endfor %}
+                </div>
+
+                <!-- Repeat Password -->
+                <div class="mb-6">
+                    <label for="password2" class="font-manrope font-medium text-white text-sm mb-2 block">{{ form.password2.label }}</label>
+                    {{ form.password2(class="w-full bg-white/10 border border-white/20 rounded-lg px-4 py-3 text-white font-inter text-sm focus:border-primary focus:outline-none transition-colors") }}
+                    {% for error in form.password2.errors %}
+                    <p class="text-red-400 text-xs mt-1 font-inter">{{ error }}</p>
+                    {% endfor %}
+                </div>
+
+                <!-- Submit -->
+                {{ form.submit(class="w-full font-cabin font-medium text-base bg-primary rounded-lg px-6 py-3 text-white hover:bg-primary-light transition-colors cursor-pointer") }}
+            </form>
+
+            <p class="font-inter text-white/50 text-sm text-center mt-6">
+                Уже есть аккаунт? <a href="{{ url_for('auth.login') }}" class="text-primary hover:text-primary-light transition-colors">Войти</a>
+            </p>
+        </div>
+    </div>
+</section>
+{% endblock %}
